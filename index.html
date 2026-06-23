@@ -1,0 +1,1158 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      *{
+        box-sizing: border-box;
+        padding: 0%;
+        margin: 0;
+      }
+       body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: #fcfbfa; 
+      }
+
+/* Navbar Container */
+.navbar {
+  /* display: inline-flex; */
+  /* display: flex; */
+  /* justify-content: space-between; */
+  /* align-items: center; */
+  /* padding: 16px 40px; */
+  /* background-color: #fdfaf4;  */
+  /* border-bottom: 1px solid rgba(0, 0, 0, 0.05); */
+  /* border-radius: 200px; */
+  /* position: fixed; */
+  /* z-index: 3; */
+  /* margin-top: auto; */
+  /* position: fixed; */
+  /* width: 1080px */
+  /* border: 30PX auto; */
+  /* width: 800px; */
+  
+} 
+
+/* Logo Styling */
+.nav-logo img {
+  height: 32px;
+  display: block;
+}
+
+/* Navigation Links Wrapper */
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+/* Individual Link & Dropdown Button Items */
+.nav-item, .dropbtn {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1a1a1a;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  transition: opacity 0.2s ease;
+}
+
+/* Arrow styling for dropdowns */
+.arrow {
+  font-size: 10px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* Right Actions Wrapper */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Log In Link */
+.login-btn {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1a1a1a;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+/* Book a Demo Button */
+.demo-btn {
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #000000;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 12px; /* Smooth rounded corners */
+  border: 1px solid #000000;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* --- Hover States --- */
+
+.nav-item:hover, 
+.dropbtn:hover, 
+.login-btn:hover {
+  opacity: 0.6; /* Soft dimming effect on hover */
+}
+
+.demo-btn:hover {
+  background-color: transparent;
+  color: #000000; /* Inverts button colors on hover */
+}
+/* Container for the topic filter section */
+.topic-filter-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px; 
+  margin: 40px auto; 
+  padding: 0 20px;    /* Prevents the text from hitting the screen edges on smaller devices */
+}
+
+/* "EXPLORE TOPICS" Text */
+.filter-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #8a8a8a; 
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Links Wrapper */
+.filter-links {
+  display: flex;
+  gap: 24px; 
+}
+
+/* Individual Filter Links */
+.filter-item {
+  font-size: 14px;
+  font-weight: 500;
+  color: #4a4a4a; 
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* Hover State */
+.filter-item:hover {
+  color: #000000; 
+}
+
+/* Active/Selected State */
+.filter-item.active {
+  color: #000000;
+  font-weight: 600;
+}
+/* Container section to handle layout and alignment */
+.featured-post-section {
+  max-width: 1200px;
+  margin: 0 auto 60px auto; /* Matches the width of your topic filter bar */
+  padding: 0 20px;
+}
+
+.featured-post-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px; /* Generous spacing between text and image */
+}
+
+/* --- Left Column Styling --- */
+.post-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* "The Blog" Tag */
+.post-badge {
+  font-size: 12px;
+  font-weight: 500;
+  color: #666666;
+  background-color: #ededed;
+  padding: 6px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 24px;
+}
+
+/* Main Heading */
+.post-title {
+  font-size: 43px;
+  font-weight:425;
+  line-height: 1.15;
+  color: #1a1a1a;
+  margin: 0 0 32px 0;
+  letter-spacing: -0.02em;
+}
+
+/* Date Text */
+.post-date {
+  font-size: 15px;
+  color: #666666;
+  margin: 0 0 32px 0;
+}
+
+/* Read Article Button */
+.read-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1a1a;
+  text-decoration: none;
+  border: 1px solid #dcdcdc;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-arrow {
+  transition: transform 0.2s ease;
+}
+
+/* Button Hover State */
+.read-btn:hover {
+  border-color: #1a1a1a;
+  background-color: #f9f9f9;
+}
+
+.read-btn:hover .btn-arrow {
+  transform: translateX(3px); /* Subtle arrow nudge */
+}
+
+/* --- Right Column Styling --- */
+.post-image-wrapper {
+  flex: 1;
+}
+
+.post-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px; /* Smooth, modern curved corners */
+  object-fit: cover;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px; 
+  margin: 60px auto 32px auto;
+  padding: 0 20px;
+}
+
+
+.section-title {
+  font-size: 32px;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Right Search Wrapper */
+.search-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  max-width: 280px; /* Restricts search bar width to look clean like the image */
+}
+
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  pointer-events: none; 
+}
+
+/* Search Input Field */
+.search-input {
+  width: 100%;
+  padding: 10px 14px 10px 40px; /* Extra left padding to clear the icon space */
+  font-size: 14px;
+  font-family: inherit;
+  color: #1a1a1a;
+  background-color: #ffffff;
+  border: 1px solid #dcdcdc;
+  border-radius: 10px; /* Smooth rounded corners matching image_4.png */
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Input Placeholder Text Styling */
+.search-input::placeholder {
+  color: #a0a0a0;
+  font-weight: 400;
+}
+
+/* Hover/Focus Interactive States */
+.search-input:hover {
+  border-color: #a0a0a0;
+}
+
+.search-input:focus {
+  border-color: #1a1a1a;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.03); /* Subtle depth glow on focus */
+}
+
+
+/* Container holding the grid section below the "Latest Stories" header */
+.stories-grid-section {
+  max-width: 1200px;
+  margin: 0 auto 80px auto; /* Centered with a bottom margin pushing down the footer/next sections */
+  padding: 0 20px;
+}
+
+/* Flexbox setup to combine the left and right layouts */
+.stories-grid-container {
+  display: flex;
+  gap: 40px; /* Generous modern spacing between columns */
+  align-items: flex-start;
+}
+
+/* Base Card Styles */
+.main-story-card, .secondary-story-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.card-image-wrapper {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px; 
+  margin-bottom: 20px;
+}
+
+.card-image {
+  width: 100%;
+  height: 30%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+/* Hover Zoom Effect on Images */
+.main-story-card:hover .card-image,
+.secondary-story-card:hover .card-image {
+  transform: scale(1.02);
+}
+
+/* --- Left Side Configuration (Large Card) --- */
+.main-story-card {
+  flex: 2; /* Takes up roughly 2/3 of the width */
+}
+
+.main-card-title {
+  font-size: 24px;
+  font-weight: 500;
+  color: #1a1a1a;
+  line-height: 1.3;
+  margin: 0 0 10px 0;
+}
+
+/* --- Right Side Configuration (Stacked Column) --- */
+.secondary-stories-column {
+  flex: 1; /* Takes up roughly 1/3 of the width */
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Vertical gap between the two stacked cards */
+}
+
+.compact-image {
+  margin-bottom: 16px;
+}
+
+.secondary-card-title {
+  font-size: 28px;
+  font-weight: 60;
+  color: #1a1a1a;
+   line-height: 1.10;
+  margin: 0 0 8px 0;
+}
+
+/* Shared Date Styling */
+.card-date {
+  font-size: 14px;
+  color: #666666;
+  margin: 0;
+}
+/* Container section matching the 1200px alignment of previous blocks */
+.stories-equal-grid-section {
+  max-width: 1200px;
+  margin: 0 auto 80px auto; /* Generous spacing below the section */
+  padding: 0 20px;
+}
+
+/* Symmetrical grid wrapper */
+.equal-grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Splits into 2 columns of identical size */
+  gap: 40px; /* Maintains consistency with the previous section's spacing */
+}
+
+/* Card Styling */
+.story-equal-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.story-equal-card .card-image-wrapper {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px; /* Smooth rounded corners matching the design system */
+  margin-bottom: 20px;
+}
+
+.story-equal-card .card-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+/* Image hover effect */
+.story-equal-card:hover .card-image {
+  transform: scale(1.02);
+}
+
+/* Typography styles matching image_7.png */
+.story-equal-card .card-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: #1a1a1a;
+  line-height: 1.35;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.01em;
+}
+
+.story-equal-card .card-date {
+  font-size: 14px;
+  color: #666666;
+  margin: 0;
+}
+/* Container section matching the standard layout alignment */
+.stories-three-grid-section {
+  max-width: 1200px;
+  margin: 0 auto 80px auto;
+  padding: 0 20px;
+}
+
+/* Three column grid layout configuration */
+.three-grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 32px; 
+}
+
+/* Individual Card Blocks */
+.story-three-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+/* FIXED IMAGE WRAPPER WITH ASPECT RATIO */
+.story-three-card .card-image-wrapper {
+  width: 100%;
+  /* Forces a strict 16:10 landscape shape across all three containers */
+  aspect-ratio: 16 / 10; 
+  overflow: hidden;
+  border-radius: 16px; 
+  margin-bottom: 20px;
+  /* Adds a subtle gray placeholder background color in case an image fails to load */
+  background-color: #f5f5f5; 
+}
+
+/* STRETCH AND FILL CONFIGURATION */
+.story-three-card .card-image {
+  width: 100%;
+  height: 100%; /* Forces the image to completely fill its wrapper's height */
+  display: block;
+  /* Crops and centers the image within the frame without stretching or squeezing it */
+  object-fit: cover; 
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+/* Consistent image zoom hover animation */
+.story-three-card:hover .card-image {
+  transform: scale(1.02);
+}
+
+/* Card Heading and Date Styling */
+.story-three-card .card-title {
+  font-size: 20px; 
+  font-weight: 500;
+  color: #1a1a1a;
+  line-height: 1.35;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.01em;
+}
+
+.story-three-card .card-date {
+  font-size: 14px;
+  color: #666666;
+  margin: 0;
+}
+/* Container to handle perfectly centering the button beneath the grid layout */
+.pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 56px; /* Generous gap below the cards */
+}
+
+/* Load More Button Styling */
+.load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4a4a4a; /* Slightly muted dark text */
+  background-color: #ffffff;
+  border: 1px solid #dcdcdc;
+  padding: 12px 24px;
+  border-radius: 10px; /* Smooth curved borders */
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Subtle chevron tweak */
+.load-more-btn .btn-arrow {
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+/* Interactivity Hover States */
+.load-more-btn:hover {
+  border-color: #1a1a1a;
+  color: #000000;
+  background-color: #fbfbfb;
+}
+
+.load-more-btn:hover .btn-arrow {
+  transform: translateX(2px); /* Deliberate minor nudge forward */
+}
+/* Footer Wrapper Styling */
+.site-footer {
+  background-color: #000000; /* Deep crisp black background */
+  color: #ffffff;
+  padding: 80px 0 40px 0;
+  font-family: inherit;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Top Heading Section */
+.footer-header {
+  margin-bottom: 60px;
+}
+
+.footer-header h2 {
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  max-width: 600px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* Grid Matrix Section with Vertical Borders */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(4, 1fr); /* Gives brand column slightly more width */
+  margin-bottom: 60px;
+}
+
+.footer-col {
+  padding: 0 24px;
+  border-right: 1px solid #1a1a1a; /* Clean vertical line divider */
+}
+
+/* Remove border on the last column to mirror the image */
+.footer-col:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.brand-col {
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 180px; /* Ensures spacing if lists on the right are long */
+}
+
+.footer-logo img {
+  height: 28px;
+  width: auto;
+}
+
+/* Inline Social Icon Settings */
+.social-links {
+  display: flex;
+  gap: 16px;
+  margin-top: auto;
+}
+
+.social-links a {
+  color: #8a8a8a;
+  font-size: 18px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.social-links a:hover {
+  color: #ffffff;
+}
+
+/* Column Header and Link Styling */
+.footer-col h3 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 24px 0;
+  color: #ffffff;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+  color: #8a8a8a; /* Muted typography tone */
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  transition: color 0.2s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #ffffff; /* Transitions clear white on hover */
+}
+
+/* Bottom Legal Layout Section */
+.footer-bottom {
+  border-top: 1px solid #1a1a1a;
+  padding-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.footer-bottom-meta {
+  flex: 1;
+  max-width: 60%;
+}
+
+.copyright {
+  font-size: 14px;
+  color: #8a8a8a;
+  margin: 0 0 16px 0;
+}
+
+.legal-text {
+  font-size: 11px;
+  color: #4a4a4a; /* Deep gray muted disclaimer */
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Right-aligned Horizontal Legal Navigation Links */
+.footer-legal-links {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px 16px;
+}
+
+.footer-legal-links a {
+  color: #8a8a8a;
+  text-decoration: none;
+  font-size: 12px;
+  transition: color 0.2s ease;
+}
+
+.footer-legal-links a:hover {
+  color: #ffffff;
+}
+
+
+
+
+/* --- Responsive Layout for Smaller Devices --- */
+
+@media (max-width: 768px) {
+  .featured-post-container {
+    flex-direction: column-reverse; 
+    gap: 32px;
+  }
+  
+  .post-title {
+    font-size: 32px;
+  }
+}
+@media (max-width: 480px) {
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .search-container {
+    max-width: 100%; /* Stretches search input to full-width on tiny mobile views */
+  }
+}
+
+
+
+
+@media (max-width: 900px) {
+  .stories-grid-container {
+    flex-direction: column; /* Stack left and right sections vertically on tablets and mobile */
+    gap: 48px;
+  }
+  
+  .main-story-card, .secondary-stories-column {
+    width: 100%; /* Take full layout width when stacked */
+  }
+}
+@media (max-width: 768px) {
+  .equal-grid-container {
+    grid-template-columns: 1fr; /* Stacks cards into a single column on tablet/mobile screens */
+    gap: 48px;
+  }
+}
+@media (max-width: 992px) {
+  .three-grid-container {
+    grid-template-columns: repeat(2, 1fr); /* Drops down to a 2-column grid on standard tablets */
+    gap: 40px;
+  }
+}
+@media (max-width: 600px) {
+  .three-grid-container {
+    grid-template-columns: 1fr; /* Stacks completely into a single vertical column on phone screens */
+    gap: 48px;
+  }
+}
+@media (max-width: 992px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr); /* Becomes two columns on tablets */
+    gap: 40px 0;
+  }
+  .footer-col {
+    border-right: none; /* Strip vertical dividers on tighter views */
+    padding: 0 20px;
+  }
+  .brand-col {
+    grid-column: span 2;
+    margin-bottom: 20px;
+    padding-left: 20px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .footer-bottom-meta {
+    max-width: 100%;
+  }
+  .footer-legal-links {
+    justify-content: flex-start;
+  }
+}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+  <div class="nav-logo">
+    <img src="logo.png" alt="Kota Logo">
+  </div>
+
+  <div class="nav-links">
+    <div class="dropdown">
+      <button class="dropbtn">Products <span class="arrow">▼</span></button>
+    </div>
+    <a href="#" class="nav-item">Coverage</a>
+    <a href="#" class="nav-item">Pricing</a>
+    <a href="#" class="nav-item">Embedded</a>
+    <div class="dropdown">
+      <button class="dropbtn">Resources <span class="arrow">▼</span></button>
+    </div>
+  </div>
+
+  <div class="nav-actions">
+    <a href="#" class="login-btn">Log in</a>
+    <a href="#" class="demo-btn">Book a demo</a>
+  </div>
+</nav>
+  <!-- the hero -->
+<section class="topic-filter-section">
+  <!-- Left Side Label -->
+  <span class="filter-label">EXPLORE TOPICS</span>
+
+  <!-- Right Side Filter Links -->
+  <div class="filter-links">
+    <a href="#" class="filter-item active">Learn</a>
+    <a href="#" class="filter-item">Company News</a>
+    <a href="#" class="filter-item">Meet the Team</a>
+    <a href="#" class="filter-item">Product</a>
+    <a href="#" class="filter-item">Partnerships</a>
+  </div>
+</section>
+<section class="featured-post-section">
+  <div class="featured-post-container">
+    
+    <div class="post-content">
+      <span class="post-badge">The Blog</span>
+      <h1 class="post-title">Kota Spend closes the <br>loop: one place for <br> every employee <br> benefit</h1>
+      <p class="post-date">June 3, 2026</p>
+      <a href="#" class="read-btn">
+        Read article <span class="btn-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="post-image-wrapper">
+      <img src="image 1.png" alt="Flexible allowances, made simple." class="post-image">
+    </div>
+
+  </div>
+</section>
+  <!-- Main section -->
+<div class="section-header">
+  <!-- Left Side Title -->
+  <h2 class="section-title">Latest stories</h2>
+
+  <!-- Right Side Search Bar -->
+  <div class="search-container">
+    <span class="search-icon">
+      <!-- Minimalist SVG magnifying glass icon -->
+      <!-- <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a0a0a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> -->
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </span>
+    <input type="text" class="search-input" placeholder="What are you looking for?">
+  </div>
+</div>
+<section class="stories-grid-section">
+  <div class="stories-grid-container">
+    
+    <article class="main-story-card">
+      <div class="card-image-wrapper">
+        <img src="image2.jpg" alt="Two men in business meeting" class="card-image">
+      </div>
+      <div class="card-info">
+        <h3 class="main-card-title">12 Best PMI Brokers for UK Employers in 2026</h3>
+        <p class="card-date">June 12, 2026</p>
+      </div>
+    </article>
+
+    <div class="secondary-stories-column">
+      
+      <article class="secondary-story-card">
+        <div class="card-image-wrapper compact-image">
+          <img src="image 3.png" alt="Kota May 2026 Update Video Thumbnail" class="card-image">
+        </div>
+        <div class="card-info">
+          <h4 class="secondary-card-title">Kota May Update 2026: Spend Cards, Expanded Coverage, Auto-Enrolment Automations</h4>
+          <p class="card-date">May 29, 2026</p>
+        </div>
+      </article>
+
+      <article class="secondary-story-card">
+        <div class="card-image-wrapper compact-image">
+          <img src="image4.png" alt="HR platform dashboard documents" class="card-image">
+        </div>
+        <div class="card-info">
+          <h4 class="secondary-card-title">Opinion: Employee <br> benefits are the last <br> offer to be integrated <br>into HR platforms</h4>
+          <p class="card-date">April 27, 2026</p>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+<section class="stories-equal-grid-section">
+  <div class="equal-grid-container">
+    
+    <!-- Left Card -->
+    <article class="story-equal-card">
+      <div class="card-image-wrapper">
+        <!-- Replace with your actual image path -->
+        <img src="png1.png" alt="The Group Health Insurance Renewal Playbook" class="card-image">
+      </div>
+      <div class="card-info">
+        <h3 class="card-title">The Employer's Complete Playbook for Group Health Insurance Renewals (2026)</h3>
+        <p class="card-date">April 9, 2026</p>
+      </div>
+    </article>
+
+    <!-- Right Card -->
+    <article class="story-equal-card">
+      <div class="card-image-wrapper">
+        <!-- Replace with your actual image path -->
+        <img src="png2.png" alt="Employee Benefits Benchmarking UK and Ireland" class="card-image">
+      </div>
+      <div class="card-info">
+        <h3 class="card-title">Employee Benefits Benchmarking UK & Ireland: See How Your Package Compares (Free Tool)</h3>
+        <p class="card-date">March 5, 2026</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+<section class="stories-equal-grid-section">
+  <div class="equal-grid-container">
+    
+    <!-- Left Card -->
+    <article class="story-equal-card">
+      <div class="card-image-wrapper">
+        <!-- Replace with your actual image path -->
+        <img src="png3.jpg" alt="People shaking hands in an office setting" class="card-image">
+      </div>
+      <div class="card-info">
+        <h3 class="card-title">How to Choose a Benefits Broker: The Ultimate 5 Step Guide</h3>
+        <p class="card-date">March 2, 2026</p>
+      </div>
+    </article>
+
+    <!-- Right Card -->
+    <article class="story-equal-card">
+      <div class="card-image-wrapper">
+        <!-- Replace with your actual image path -->
+        <img src="png4.webp" alt="People working together on laptops at a wooden table" class="card-image">
+      </div>
+      <div class="card-info">
+        <h3 class="card-title">5 Happl Alternatives Worth Considering For Your People Team</h3>
+        <p class="card-date">January 19, 2026</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+<section class="stories-three-grid-section">
+  <div class="three-grid-container">
+    
+    <!-- Card 1 -->
+    <article class="story-three-card">
+      <div class="card-image-wrapper">
+        <!-- Replace with your actual image path -->
+        <img src="pg1.webp" alt="Team collaborating around a wooden table" class="card-image">
+      </div>
+      <div class="card-info">
+        <h3 class="card-title">Top 5 Zest Benefits Alternatives In 2026 Compared</h3>
+        <p class="card-date">January 19, 2026</p>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="story-three-card">
+      <div class="card-image-wrapper">
+        <!-- Replace with your actual image path -->
+        <img src="pg2.webp" alt="Office workers looking over paperwork together" class="card-image">
+      </div>
+      <div class="card-info">
+        <h3 class="card-title">5 Thanks Ben Alternatives For Better Benefits</h3>
+        <p class="card-date">January 19, 2026</p>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="story-three-card">
+      <div class="card-image-wrapper">
+        <!-- Replace with your actual image path -->
+        <img src="pg3.webp" alt="Hand holding a smartphone displaying a benefits app interface" class="card-image">
+      </div>
+      <div class="card-info">
+        <h3 class="card-title">Here Are the 7 Best Employee Benefits Platforms in 2026</h3>
+        <p class="card-date">January 15, 2026</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+<section class="stories-three-grid-section">
+  <!-- Three Column Grid Container -->
+  <div class="three-grid-container">
+    
+    <!-- Card 1 -->
+    <article class="story-three-card">
+      <div class="card-image-wrapper">
+        <!-- Replace with your actual image path -->
+        <img src="3.webp" alt="Introducing Kota Spend" class="card-image">
+      </div>
+      <div class="card-info">
+        <h3 class="card-title">Introducing Kota Spend: Flexible Allowances, Made Simple.</h3>
+        <p class="card-date">December 2, 2025</p>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="story-three-card">
+      <div class="card-image-wrapper">
+        <!-- Replace with your actual image path -->
+        <img src="2.webp" alt="Arrow hitting a bullseye target" class="card-image">
+      </div>
+      <div class="card-info">
+        <h3 class="card-title">Kota brings private healthcare into payroll with PayFit</h3>
+        <p class="card-date">November 18, 2025</p>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="story-three-card">
+      <div class="card-image-wrapper">
+        <!-- Replace with your actual image path -->
+        <img src="images/3.webp" alt="People assembling puzzle pieces" class="card-image">
+      </div>
+      <div class="card-info">
+        <h3 class="card-title">Kota Named Among CB Insights' Most Innovative Insurtechs</h3>
+        <p class="card-date">October 17, 2025</p>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- Centered Pagination Action -->
+  <div class="pagination-wrapper">
+    <button class="load-more-btn">
+      Load More <span class="btn-arrow">›</span>
+    </button>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="footer-container">
+    
+    <!-- Top Callout Heading -->
+    <div class="footer-header">
+      <h2>Benefits you and your employees will love using</h2>
+    </div>
+
+    <!-- Main Links Columns Grid -->
+    <div class="footer-grid">
+      
+      <!-- Brand & Socials Column -->
+      <div class="footer-col brand-col">
+        <div class="footer-logo">
+          <!-- Place your dark-background friendly logo file here -->
+          <img src="logo-white.png" alt="Kota Logo">
+        </div>
+        <div class="social-links">
+          <a href="#" aria-label="Apple"><i class="fab fa-apple"></i></a>
+          <a href="#" aria-label="Google Play"><i class="fab fa-google-play"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+
+      <!-- Benefits Column -->
+      <div class="footer-col">
+        <h3>Benefits</h3>
+        <ul>
+          <li><a href="#">Critical illness cover</a></li>
+          <li><a href="#">Death in service cover</a></li>
+          <li><a href="#">Dental insurance</a></li>
+          <li><a href="#">Employee pension</a></li>
+          <li><a href="#">Employee spend card</a></li>
+          <li><a href="#">Flexible benefits</a></li>
+          <li><a href="#">Health cash plans</a></li>
+          <li><a href="#">Health insurance</a></li>
+          <li><a href="#">Income protection</a></li>
+          <li><a href="#">Life insurance</a></li>
+        </ul>
+      </div>
+
+      <!-- Platform Column -->
+      <div class="footer-col">
+        <h3>Platform</h3>
+        <ul>
+          <li><a href="#">Benefits administration</a></li>
+          <li><a href="#">Benefits management</a></li>
+          <li><a href="#">Benefits tracking</a></li>
+        </ul>
+      </div>
+
+      <!-- Company Column -->
+      <div class="footer-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Help centre</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Trust centre</a></li>
+        </ul>
+      </div>
+
+      <!-- Resources Column -->
+      <div class="footer-col">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="#">Benchmark</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Customers</a></li>
+          <li><a href="#">Events</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom Legal Info Section -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-meta">
+        <p class="copyright">© Copyright 2026 • Built with love from Europe ♡</p>
+        <p class="legal-text">
+          Yonder Technology Limited, trading as Kota, is regulated by the Central Bank of Ireland. Registered in Ireland (Company No. 711366) with registered office at 21 Holles Street, Dublin 2, D02 HR94. Yonder Financial Technology Ltd, trading as Kota, is an appointed representative of Innovative Risk Labs Ltd, under Firm Reference Number 1006553. Innovative Risk Labs Ltd is authorised and regulated by the Financial Conduct Authority, under FRN 609155. Registered in England and Wales, under Company Number 14135818. Registered Office Address 34-37 Liverpool St, London EC2M 7PP, United Kingdom.
+        </p>
+      </div>
+      
+      <div class="footer-legal-links">
+        <a href="#">Terms of service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of business</a>
+        <a href="#">Schedule of fees and charges</a>
+        <a href="#">Remuneration</a>
+        <a href="#">Regulatory information</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>
